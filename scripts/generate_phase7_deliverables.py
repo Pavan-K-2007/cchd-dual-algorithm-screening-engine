@@ -57,7 +57,7 @@ def build_report():
         topMargin=20 * mm,
         bottomMargin=22 * mm,
         title="Dual-Algorithm CCHD Pulse-Oximetry Screening Engine - RVCE EL Report",
-        author="Pavan K (1RV25EC128)"
+        author="P Sujith Kumar (1RV25EC126), Pallavi M C (1RV25EC127), Pavan K (1RV25EC128)"
     )
 
     styles = getSampleStyleSheet()
@@ -171,7 +171,9 @@ def build_report():
 
     story.append(make_table([
         ["SL. No.", "USN", "Name", "Prog."],
-        ["1", "1RV25EC128", "PAVAN K", "ECE"],
+        ["1", "1RV25EC126", "P SUJITH KUMAR", "ECE"],
+        ["2", "1RV25EC127", "PALLAVI M C", "ECE"],
+        ["3", "1RV25EC128", "PAVAN K", "ECE"],
     ], [18 * mm, 42 * mm, 76 * mm, 28 * mm]))
     story.append(Spacer(1, 14 * mm))
     story.append(Paragraph("<b>Project Evaluators</b>",
@@ -202,7 +204,8 @@ def build_report():
     story.append(Paragraph("CERTIFICATE", s_chap))
     story.append(Paragraph(
         "Certified that the project work titled <b><i>Dual-Algorithm Critical Congenital Heart Disease (CCHD) "
-        "Pulse-Oximetry Screening Engine</i></b> is carried out by <b>Pavan K (1RV25EC128)</b>, a bonafide student "
+        "Pulse-Oximetry Screening Engine</i></b> is carried out by <b>P Sujith Kumar (1RV25EC126)</b>, "
+        "<b>Pallavi M C (1RV25EC127)</b>, and <b>Pavan K (1RV25EC128)</b>, who are bonafide students "
         "of RV College of Engineering, Bengaluru, in partial fulfilment of the <b>Analysis and Design of Digital "
         "Circuits (ADDC) Experiential Learning</b> during the academic year 2026-27. It is certified that all "
         "corrections/suggestions indicated for the Internal Assessment have been incorporated in the report. "
@@ -232,14 +235,15 @@ def build_report():
                            ParagraphStyle("Addr2", fontName="Times-Roman", fontSize=10, alignment=TA_CENTER, spaceAfter=10)))
     story.append(Paragraph("DECLARATION", s_chap))
     story.append(Paragraph(
-        "I, <b>Pavan K (1RV25EC128)</b>, student of RV College of Engineering, Bengaluru, hereby declare that "
+        "We, <b>P Sujith Kumar (1RV25EC126)</b>, <b>Pallavi M C (1RV25EC127)</b>, and <b>Pavan K (1RV25EC128)</b>, "
+        "students of RV College of Engineering, Bengaluru, hereby declare that "
         "the Analysis and Design of Digital Circuits (ADDC) Experiential Learning project titled "
         "<b><i>‘Dual-Algorithm Critical Congenital Heart Disease (CCHD) Pulse-Oximetry Screening Engine’</i></b> "
-        "has been carried out by me and submitted in partial fulfilment of the requirements of the course during "
+        "has been carried out by us and submitted in partial fulfilment of the requirements of the course during "
         "the academic year 2026-27.", s_body))
     story.append(Paragraph(
-        "I also declare that any Intellectual Property Rights generated out of this project carried out at RVCE "
-        "will be the property of RV College of Engineering, Bengaluru, and I will be one of the authors of the same.", s_body))
+        "We also declare that any Intellectual Property Rights generated out of this project carried out at RVCE "
+        "will be the property of RV College of Engineering, Bengaluru, and we will be one of the authors of the same.", s_body))
     story.append(Paragraph(
         "<b>Academic Non-Clinical Disclaimer:</b> This project is strictly an academic digital circuit design and "
         "Verilog HDL simulation demonstration. It is not a clinically validated medical device and must never be "
@@ -247,8 +251,12 @@ def build_report():
     story.append(Spacer(1, 14 * mm))
     story.append(Paragraph("Place: Bengaluru<br/>Date:", s_body))
     story.append(Spacer(1, 10 * mm))
-    story.append(Table([[Paragraph("<b>Name</b>", s_cellb), Paragraph("<b>Signature</b>", s_cellb)],
-                        ["Pavan K (1RV25EC128)", ""]], colWidths=[90 * mm, 76 * mm], rowHeights=[8 * mm, 14 * mm]))
+    story.append(Table([
+        [Paragraph("<b>Name</b>", s_cellb), Paragraph("<b>Signature</b>", s_cellb)],
+        ["P Sujith Kumar (1RV25EC126)", ""],
+        ["Pallavi M C (1RV25EC127)", ""],
+        ["Pavan K (1RV25EC128)", ""]
+    ], colWidths=[90 * mm, 76 * mm], rowHeights=[8 * mm, 12 * mm, 12 * mm, 12 * mm]))
     story.append(PageBreak())
 
     # --- PAGE 4: ABSTRACT ---
@@ -512,6 +520,14 @@ def build_report():
 
     story.append(Paragraph("5.4 Personal Reflection", s_h2))
     story.append(Paragraph(
+        "<b>P Sujith Kumar (1RV25EC126):</b> Working on the combinational comparator derivations, absolute "
+        "difference subtractor architecture, and boundary test vectors deepened my understanding of how "
+        "Boolean minimization directly reduces hardware complexity while guaranteeing deterministic evaluation.", s_body))
+    story.append(Paragraph(
+        "<b>Pallavi M C (1RV25EC127):</b> Validating the 2011 and 2025 AAP screening protocols and verifying "
+        "each edge case in Vivado XSim highlighted the importance of thorough requirements traceability, "
+        "independent engine isolation, and clear technical documentation.", s_body))
+    story.append(Paragraph(
         "<b>Pavan K (1RV25EC128):</b> Translating real-world clinical specifications into gate-level Boolean "
         "equations, independent Moore FSMs, and synthesizable Verilog-2001 reinforced the practical power of ADDC "
         "fundamentals. Designing divergence-safe coordination between two autonomous state machines and verifying "
@@ -625,19 +641,24 @@ def build_presentation():
     t3.text = "Academic Digital Circuit Demonstration — Not a Clinically Validated Medical Device"
     t3.font.name = "Calibri"; t3.font.size = Pt(13); t3.font.italic = True; t3.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE0)
 
-    tb3 = s1.shapes.add_textbox(Inches(0.8), Inches(6.15), Inches(11.7), Inches(0.8))
+    tb3 = s1.shapes.add_textbox(Inches(0.8), Inches(6.10), Inches(11.7), Inches(0.9))
     p3 = tb3.text_frame.paragraphs[0]
-    p3.text = "Presented by: Pavan K  |  USN: 1RV25EC128  |  Department of Electronics & Communication Engineering (ECE)"
+    p3.text = "Team: P Sujith Kumar (1RV25EC126)  |  Pallavi M C (1RV25EC127)  |  Pavan K (1RV25EC128)"
     p3.font.name = "Calibri"; p3.font.size = Pt(16); p3.font.bold = True; p3.font.color.rgb = C_WHITE
+    p4 = tb3.text_frame.add_paragraph()
+    p4.text = "Department of Electronics & Communication Engineering (ECE)"
+    p4.font.name = "Calibri"; p4.font.size = Pt(14); p4.font.color.rgb = C_AMBER
 
     # Slide 2: Team / Student Details
-    s2 = prs.slides.add_slide(blank); add_header(s2, "Student & Project Details", 2)
+    s2 = prs.slides.add_slide(blank); add_header(s2, "Team Members & Project Details", 2)
     add_table_slide(s2, [
         ["Sl. No.", "Name", "USN", "Department", "Course / Semester"],
-        ["01", "Pavan K", "1RV25EC128", "ECE", "ADDC — III Semester (ACY 2026-27)"]
-    ], Inches(0.8), Inches(1.8), Inches(11.7), Inches(1.4),
+        ["01", "P Sujith Kumar", "1RV25EC126", "ECE", "ADDC — III Semester (ACY 2026-27)"],
+        ["02", "Pallavi M C", "1RV25EC127", "ECE", "ADDC — III Semester (ACY 2026-27)"],
+        ["03", "Pavan K", "1RV25EC128", "ECE", "ADDC — III Semester (ACY 2026-27)"]
+    ], Inches(0.8), Inches(1.5), Inches(11.7), Inches(2.3),
         [Inches(1.1), Inches(2.6), Inches(2.2), Inches(1.6), Inches(4.2)], fs=15)
-    add_bullets(s2, Inches(0.8), Inches(3.8), Inches(11.7), Inches(2.8), [
+    add_bullets(s2, Inches(0.8), Inches(4.2), Inches(11.7), Inches(2.5), [
         "Project Title: Dual-Algorithm Critical Congenital Heart Disease (CCHD) Pulse-Oximetry Screening Engine",
         "GitHub Repository (Public): https://github.com/Pavan-K-2007/cchd-dual-algorithm-screening-engine",
         "Scope: Full digital logic design, independent Moore FSMs, synthesizable Verilog-2001 RTL, and Vivado XSim verification."
@@ -843,9 +864,11 @@ def build_poster_a2():
 
     c.setFillColor(DARK)
     c.setFont("Times-Roman", 15)
-    c.drawCentredString(cx, hdr_y + 23 * mm, "Pavan K  |  1RV25EC128  |  Department of ECE  |  III Semester ADDC (ACY 2026-27)")
-    c.setFont("Times-Italic", 12)
-    c.drawCentredString(cx, hdr_y + 11 * mm, "Academic Digital Circuit Demonstration — Not a Clinically Validated Medical Device")
+    c.drawCentredString(cx, hdr_y + 24 * mm, "P Sujith Kumar  |  Pallavi M C  |  Pavan K")
+    c.setFont("Times-Bold", 14)
+    c.drawCentredString(cx, hdr_y + 15 * mm, "1RV25EC126  |  1RV25EC127  |  1RV25EC128  (Dept. of ECE, III Sem ADDC)")
+    c.setFont("Times-Italic", 11)
+    c.drawCentredString(cx, hdr_y + 6 * mm, "Academic Digital Circuit Demonstration — Not a Clinically Validated Medical Device")
 
     # Right side motto + Theme
     rx = W - M - 40 * mm
