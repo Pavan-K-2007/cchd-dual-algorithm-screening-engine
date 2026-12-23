@@ -1,10 +1,10 @@
 # Dual-Algorithm Critical Congenital Heart Disease (CCHD) Pulse-Oximetry Screening Engine
 
-> **Academic Disclaimer:** This project is an undergraduate **Analysis and Design of Digital Circuits (ADDC)** hardware design and Verilog HDL simulation project. It is **NOT** a clinically validated medical device and must **never** be used for medical diagnosis or patient-care decisions.
+> **Academic Disclaimer:** This project is an undergraduate **Analysis and Design of Digital Circuits (ADDC)** hardware design and Verilog HDL simulation project developed at **RV College of Engineering, Bengaluru** (III Semester, ACY 2026-27). It is **NOT** a clinically validated medical device and must **never** be used for medical diagnosis or patient-care decisions.
 
 ## Overview
 
-A hardware-oriented digital circuit engine implemented in synthesizable **Verilog-2001** that evaluates preductal (Right Hand) and postductal (Foot) 7-bit unsigned oxygen saturation ($\text{SpO}_2$) measurements simultaneously across two independent clinical screening algorithms:
+A modular, synthesizable **Verilog-2001** digital screening engine that independently evaluates preductal (Right Hand) and postductal (Foot) 7-bit unsigned oxygen saturation ($\text{SpO}_2$) readings across two established clinical algorithms:
 
 1. **Algorithm 1 — Original 2011 AAP Screening Algorithm** (Kemper et al., *Pediatrics* 2011):
    - PASS: $\ge 95\%$ in **either** right hand or foot **AND** $|R - F| \le 3\%$
@@ -15,21 +15,22 @@ A hardware-oriented digital circuit engine implemented in synthesizable **Verilo
    - Immediate FAIL: $< 90\%$ in either site
    - **1 retest only** (2 total measurements)
 
-Both engines use completely independent decision logic, Finite State Machines (FSMs), retest/measurement counters, and output registers, with a dedicated hardware comparison unit highlighting agreement and divergence.
+## Verification Results (AMD Vivado 2026.1 XSim)
 
-## Repository Structure
+- `testbench/tb_algorithm_2011.v`: **10 / 10 PASSED**
+- `testbench/tb_algorithm_updated.v`: **6 / 6 PASSED**
+- `testbench/tb_cchd_top.v` (Categories A–F): **30 / 30 PASSED**
+- **Total:** **46 / 46 PASSED, 0 FAILED**, zero RTL compiler warnings.
 
-```text
-ADDC_PBL/
-├── documentation/          # Phase-by-phase engineering design documents
-├── rtl/                    # Synthesizable Verilog-2001 modules (Phase 4)
-├── testbench/              # Unit & top-level testbenches (Phase 5)
-├── simulation/             # Simulation scripts & results (Phase 5)
-├── diagrams/               # Circuit, block, and FSM diagrams
-├── PROJECT_STATUS.md       # Phase tracker and design decisions
-└── REQUIREMENTS_TRACEABILITY.md
+Run all simulations in one command:
+```powershell
+powershell -ExecutionPolicy Bypass -File simulation/run_vivado_sim.ps1
 ```
 
-## Development Progress
+## Final RVCE Main EL Deliverables
 
-See [PROJECT_STATUS.md](PROJECT_STATUS.md) and [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) for live phase tracking.
+- **Report (PDF):** [documentation/CCHD_Screening_Engine_EL_Report.pdf](documentation/CCHD_Screening_Engine_EL_Report.pdf)
+- **Presentation (PPTX):** [documentation/CCHD_Screening_Engine_EL_Presentation.pptx](documentation/CCHD_Screening_Engine_EL_Presentation.pptx)
+- **A2 Poster (PDF):** [documentation/CCHD_Screening_Engine_EL_Poster_A2.pdf](documentation/CCHD_Screening_Engine_EL_Poster_A2.pdf)
+- **Viva Q&A & Demo Guide:** [documentation/VIVA_QA_AND_DEMO_GUIDE.md](documentation/VIVA_QA_AND_DEMO_GUIDE.md)
+- **Project Status & Traceability:** [PROJECT_STATUS.md](PROJECT_STATUS.md) | [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md)
