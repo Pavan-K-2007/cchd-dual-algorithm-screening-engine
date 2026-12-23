@@ -1,0 +1,28 @@
+# Simulation outputs & temporary waveforms
+*.vvp
+*.vcd
+*.lxt
+*.lxt2
+*.fst
+*.ghw
+simulation/*.out
+simulation/*.log
+
+# Synthesis / FPGA build artifacts (Vivado, Quartus, Yosys)
+*.jou
+*.log
+*.str
+*.dcp
+*.bit
+*.bin
+.Xil/
+vivado_project/
+db/
+incremental_db/
+output_files/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
