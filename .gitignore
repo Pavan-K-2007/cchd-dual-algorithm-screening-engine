@@ -7,6 +7,10 @@
 *.ghw
 simulation/*.out
 simulation/*.log
+simulation/xsim_work/
+xsim.dir/
+*.wdb
+*.pb
 
 # Synthesis / FPGA build artifacts (Vivado, Quartus, Yosys)
 *.jou
