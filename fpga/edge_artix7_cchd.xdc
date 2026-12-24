@@ -53,14 +53,15 @@ set_property -dict { PACKAGE_PIN T10 IOSTANDARD LVCMOS33 } [get_ports { LED[14] 
 set_property -dict { PACKAGE_PIN T9  IOSTANDARD LVCMOS33 } [get_ports { LED[15] }]; # MODE[1]
 
 # 5. 4-Digit Common-Anode 7-Segment Display (Active-Low Segments & Anodes)
-set_property -dict { PACKAGE_PIN H1 IOSTANDARD LVCMOS33 } [get_ports { SEG[0] }]; # A
-set_property -dict { PACKAGE_PIN H2 IOSTANDARD LVCMOS33 } [get_ports { SEG[1] }]; # B
-set_property -dict { PACKAGE_PIN J4 IOSTANDARD LVCMOS33 } [get_ports { SEG[2] }]; # C
-set_property -dict { PACKAGE_PIN J5 IOSTANDARD LVCMOS33 } [get_ports { SEG[3] }]; # D
-set_property -dict { PACKAGE_PIN H4 IOSTANDARD LVCMOS33 } [get_ports { SEG[4] }]; # E
-set_property -dict { PACKAGE_PIN H5 IOSTANDARD LVCMOS33 } [get_ports { SEG[5] }]; # F
-set_property -dict { PACKAGE_PIN G1 IOSTANDARD LVCMOS33 } [get_ports { SEG[6] }]; # G
-set_property -dict { PACKAGE_PIN G2 IOSTANDARD LVCMOS33 } [get_ports { SEG[7] }]; # DP
+# Verified AllAboutFPGA EDGE Artix-7 segment order: A=G2, B=G1, C=H5, D=H4, E=J5, F=J4, G=H2, DP=H1
+set_property -dict { PACKAGE_PIN G2 IOSTANDARD LVCMOS33 } [get_ports { SEG[0] }]; # A
+set_property -dict { PACKAGE_PIN G1 IOSTANDARD LVCMOS33 } [get_ports { SEG[1] }]; # B
+set_property -dict { PACKAGE_PIN H5 IOSTANDARD LVCMOS33 } [get_ports { SEG[2] }]; # C
+set_property -dict { PACKAGE_PIN H4 IOSTANDARD LVCMOS33 } [get_ports { SEG[3] }]; # D
+set_property -dict { PACKAGE_PIN J5 IOSTANDARD LVCMOS33 } [get_ports { SEG[4] }]; # E
+set_property -dict { PACKAGE_PIN J4 IOSTANDARD LVCMOS33 } [get_ports { SEG[5] }]; # F
+set_property -dict { PACKAGE_PIN H2 IOSTANDARD LVCMOS33 } [get_ports { SEG[6] }]; # G
+set_property -dict { PACKAGE_PIN H1 IOSTANDARD LVCMOS33 } [get_ports { SEG[7] }]; # DP
 
 set_property -dict { PACKAGE_PIN F2 IOSTANDARD LVCMOS33 } [get_ports { AN[0] }];  # Rightmost Digit 0
 set_property -dict { PACKAGE_PIN E1 IOSTANDARD LVCMOS33 } [get_ports { AN[1] }];  # Digit 1
