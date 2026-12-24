@@ -22,7 +22,7 @@ set_property -dict { PACKAGE_PIN N1  IOSTANDARD LVCMOS33 } [get_ports { SW[7] }]
 set_property -dict { PACKAGE_PIN P1  IOSTANDARD LVCMOS33 } [get_ports { SW[8] }];  # 9th from right (SW11)
 set_property -dict { PACKAGE_PIN P4  IOSTANDARD LVCMOS33 } [get_ports { SW[9] }];  # 10th from right (SW12)
 set_property -dict { PACKAGE_PIN T8  IOSTANDARD LVCMOS33 } [get_ports { SW[10] }]; # 11th from right (SW13)
-set_property -dict { PACKAGE_PIN R6  IOSTANDARD LVCMOS33 } [get_ports { SW[11] }]; # 12th from right (SW15)
+set_property -dict { PACKAGE_PIN R8  IOSTANDARD LVCMOS33 } [get_ports { SW[11] }]; # 12th from right (SW15)
 set_property -dict { PACKAGE_PIN N6  IOSTANDARD LVCMOS33 } [get_ports { SW[12] }]; # 13th from right (SW17)
 set_property -dict { PACKAGE_PIN T7  IOSTANDARD LVCMOS33 } [get_ports { SW[13] }]; # 14th from right (SW14)
 set_property -dict { PACKAGE_PIN P8  IOSTANDARD LVCMOS33 } [get_ports { SW[14] }]; # 15th from right (SW16)
@@ -46,7 +46,7 @@ set_property -dict { PACKAGE_PIN K2  IOSTANDARD LVCMOS33 } [get_ports { LED[7] }
 set_property -dict { PACKAGE_PIN K5  IOSTANDARD LVCMOS33 } [get_ports { LED[8] }];  # BOTH_FAIL
 set_property -dict { PACKAGE_PIN P6  IOSTANDARD LVCMOS33 } [get_ports { LED[9] }];  # OUTCOME_DIFF
 set_property -dict { PACKAGE_PIN R7  IOSTANDARD LVCMOS33 } [get_ports { LED[10] }]; # READY_FOR_SAMPLE
-set_property -dict { PACKAGE_PIN R8  IOSTANDARD LVCMOS33 } [get_ports { LED[11] }]; # WAITING_RETEST
+set_property -dict { PACKAGE_PIN R6  IOSTANDARD LVCMOS33 } [get_ports { LED[11] }]; # WAITING_RETEST (D15)
 set_property -dict { PACKAGE_PIN T5  IOSTANDARD LVCMOS33 } [get_ports { LED[12] }]; # SESSION_DONE
 set_property -dict { PACKAGE_PIN R5  IOSTANDARD LVCMOS33 } [get_ports { LED[13] }]; # ERROR_FLAG
 set_property -dict { PACKAGE_PIN T10 IOSTANDARD LVCMOS33 } [get_ports { LED[14] }]; # MODE[0]
