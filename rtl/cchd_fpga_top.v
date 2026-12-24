@@ -190,14 +190,16 @@ module cchd_fpga_top #(
         end
     end
 
+    // EDGE Artix-7 uses inverting anode drivers: AN[3:0] is ACTIVE-HIGH (1=ON),
+    // while SEG[7:0] cathodes are ACTIVE-LOW (0=ON).
     always @(*) begin
-        AN  = 4'b1111;
+        AN  = 4'b0000;
         SEG = 8'b1111_1111;
         case (active_digit)
-            2'd0: begin AN = 4'b1110; SEG = {1'b1, seg_d0}; end
-            2'd1: begin AN = 4'b1101; SEG = {1'b1, seg_d1}; end
-            2'd2: begin AN = 4'b1011; SEG = {1'b0, seg_d2}; end // DP separates counts & diff
-            2'd3: begin AN = 4'b0111; SEG = {1'b1, seg_d3}; end
+            2'd0: begin AN = 4'b0001; SEG = {1'b1, seg_d0}; end
+            2'd1: begin AN = 4'b0010; SEG = {1'b1, seg_d1}; end
+            2'd2: begin AN = 4'b0100; SEG = {1'b0, seg_d2}; end // DP separates counts & diff
+            2'd3: begin AN = 4'b1000; SEG = {1'b1, seg_d3}; end
         endcase
     end
 
