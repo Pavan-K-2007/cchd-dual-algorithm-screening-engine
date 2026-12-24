@@ -10,10 +10,17 @@ if {![file exists $bit_file]} {
 open_hw_manager
 connect_hw_server -allow_non_jtag
 open_hw_target
+set_property PARAM.FREQUENCY 3000000 [current_hw_target]
+refresh_hw_target [current_hw_target]
 
-set dev [lindex [get_hw_devices xc7a35t*] 0]
+set all_devs [get_hw_devices]
+puts "Detected HW devices: $all_devs"
+set dev [lindex [get_hw_devices xc7a50t*] 0]
 if {$dev eq ""} {
-    error "No Artix-7 (xc7a35t) FPGA detected! Ensure the EDGE Artix-7 USB cable is connected and powered ON."
+    set dev [lindex $all_devs 0]
+}
+if {$dev eq ""} {
+    error "No FPGA device detected on JTAG chain! Check POWER ON LED (5V DC adapter / USB power switch)."
 }
 
 current_hw_device $dev

@@ -4,7 +4,7 @@
 # ==============================================================================
 set proj_name "cchd_edge_artix7"
 set proj_dir  "./fpga/vivado_project"
-set part_name "xc7a35tftg256-1"
+set part_name "xc7a50tftg256-1"
 
 create_project -force $proj_name $proj_dir -part $part_name
 
