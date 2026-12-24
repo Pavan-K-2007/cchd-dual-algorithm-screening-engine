@@ -129,16 +129,16 @@ module cchd_fpga_top #(
     assign LED[15:14] = SW[15:14];
 
     // -------------------------------------------------------------------------
-    // 4. 4-Digit Common-Anode 7-Segment Multiplexer (~760 Hz refresh @ 50 MHz)
+    // 4. 4-Digit Common-Anode 7-Segment Multiplexer (~190 Hz refresh @ 50 MHz)
     // -------------------------------------------------------------------------
-    reg [15:0] refresh_cnt;
+    reg [17:0] refresh_cnt;
     always @(posedge CLK_50MHZ) begin
         if (reset_level)
-            refresh_cnt <= 16'd0;
+            refresh_cnt <= 18'd0;
         else
-            refresh_cnt <= refresh_cnt + 16'd1;
+            refresh_cnt <= refresh_cnt + 18'd1;
     end
-    wire [1:0] active_digit = refresh_cnt[15:14];
+    wire [1:0] active_digit = refresh_cnt[17:16];
 
     // Helper 7-seg patterns for retest counts & live switch preview
     function [6:0] hex_to_7seg;
