@@ -21,6 +21,7 @@ xsim.dir/
 *.bin
 .Xil/
 vivado_project/
+fpga/vivado_project/
 db/
 incremental_db/
 output_files/
